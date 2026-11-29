@@ -382,7 +382,7 @@
   #computer { position: absolute; left: 38%; top: 4.5%; width: 36%; height: 24%; }
   #computer .screen {
     display: none; position: absolute; left: 6.8%; top: 9.7%; width: 82%; height: 72%;
-    background: #111 url("show.jpg") center / 100% 100% no-repeat;
+    background: #111;
   }
   #papersHot { position: absolute; left: 70%; top: 27%; width: 12%; height: 9%; }
   #drawer { position: absolute; left: 66%; top: 44%; width: 26%; height: 18%; z-index: 3; }
@@ -523,7 +523,7 @@
 
   #outside {
     position: absolute; inset: 0; z-index: 6; overflow: hidden;
-    background: #d7e8c8 url("outside.jpg") center/cover no-repeat;
+    background: #d7e8c8 center/cover no-repeat;
   }
   #outside .sunball, #outside .path, #walkers, #go { display: none; }
   #outside .sunball {
@@ -651,60 +651,60 @@
       <div class="plane floor">
         <span class="sunpatch" aria-hidden="true"></span>
         <button id="rug" aria-label="地毯">
-          <img class="rug-art" src="rug.png" alt="">
-          <img class="rug-open" src="rug-open.png" alt="">
+          <img class="rug-art" src="rug.webp" alt="" fetchpriority="high">
+          <img class="rug-open" src="rug-open.webp" alt="">
           <span class="flap" aria-hidden="true"></span>
-          <span class="duck under" aria-hidden="true"><img src="duck.png" alt=""></span>
-          <span class="duck on" aria-hidden="true"><img src="duck.png" alt=""></span>
+          <span class="duck under" aria-hidden="true"><img src="duck.webp" alt=""></span>
+          <span class="duck on" aria-hidden="true"><img src="duck.webp" alt=""></span>
         </button>
         <button id="momo" data-pose="stand" aria-label="墨墨">
           <span class="ask">摸摸</span>
           <span class="letter-bit" aria-hidden="true"></span>
-          <img class="dog dog-sit" src="momo.png" alt="">
-          <img class="dog dog-belly" src="momo-belly.png" alt="">
-          <img class="dog dog-stand" src="momo-stand.png" alt="">
+          <img class="dog dog-sit" src="momo.webp" alt="">
+          <img class="dog dog-belly" src="momo-belly.webp" alt="">
+          <img class="dog dog-stand" src="momo-stand.webp" alt="" fetchpriority="high">
         </button>
       </div>
       <div class="plane back">
         <button id="board" aria-label="照片墙"><span class="felt" id="corkMini"></span></button>
-        <button id="calendar" aria-label="日历"><img src="calendar-wall.png" alt=""></button>
-        <button id="clock" aria-label="钟"><img src="clock-wall.png" alt=""></button>
+        <button id="calendar" aria-label="日历"><img src="calendar-wall.webp" alt="" fetchpriority="high"></button>
+        <button id="clock" aria-label="钟"><img src="clock-wall.webp" alt="" fetchpriority="high"></button>
       </div>
       <div class="plane right">
         <button id="window" data-weather="0" aria-label="窗户">
-          <img class="win s0 wilt" src="window/1.png" alt="">
-          <img class="win s0 lush" src="window/2.png" alt="">
-          <img class="win s3 wilt" src="window/3.png" alt="">
-          <img class="win s3 lush" src="window/4.png" alt="">
-          <img class="win s5 wilt" src="window/5.png" alt="">
-          <img class="win s5 lush" src="window/6.png" alt="">
-          <img class="win s8 wilt" src="window/7.png" alt="">
-          <img class="win s8 lush" src="window/8.png" alt="">
+          <img class="win s0 wilt" src="window/1.webp" alt="" fetchpriority="high">
+          <img class="win s0 lush" data-src="window/2.webp" alt="">
+          <img class="win s3 wilt" data-src="window/3.webp" alt="">
+          <img class="win s3 lush" data-src="window/4.webp" alt="">
+          <img class="win s5 wilt" data-src="window/5.webp" alt="">
+          <img class="win s5 lush" data-src="window/6.webp" alt="">
+          <img class="win s8 wilt" data-src="window/7.webp" alt="">
+          <img class="win s8 lush" data-src="window/8.webp" alt="">
         </button>
         <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
         <button id="plant" aria-label="植物">
-          <img class="wilted" src="plant-wilt.png" alt="">
-          <img class="grown" src="plant-grown.png" alt="">
+          <img class="wilted" alt="">
+          <img class="grown" alt="">
         </button>
       </div>
       <div class="plane left">
         <button id="door" aria-label="房门">
-          <img class="door-art" src="door.png" alt="">
+          <img class="door-art" src="door.webp" alt="" fetchpriority="high">
           <span class="tremor" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="scratch">轻轻的挠门声</span>
         </button>
       </div>
       <div class="desk">
-        <img class="desk-art" src="desk.png" alt="">
+        <img class="desk-art" src="desk.webp" alt="" fetchpriority="high">
         <button id="computer" aria-label="电脑"><span class="screen"></span></button>
         <button id="phone" aria-label="手机"><span class="ping"></span></button>
         <button id="papersHot" aria-label="笔记本"></button>
         <button id="drawer" aria-label="抽屉"></button>
         <div id="drawerOpen" hidden>
-          <img src="drawer-open.png" alt="">
+          <img data-src="drawer-open.webp" alt="">
           <button id="candy" aria-label="橡皮糖"></button>
         </div>
-        <button id="glass" aria-label="水杯"><img class="cup empty" src="cup-empty.png" alt=""><img class="cup full" src="cup-full.png" alt=""></button>
+        <button id="glass" aria-label="水杯"><img class="cup empty" src="cup-empty.webp" alt=""><img class="cup full" data-src="cup-full.webp" alt=""></button>
       </div>
     </div></div></div>
     <div id="progress"><span>探索</span><div class="track"><div id="bar"></div></div></div>
@@ -717,23 +717,23 @@
       <div class="row"><button id="albumPrev" type="button">上一张</button><button id="albumNext" type="button">下一张</button><button id="albumClose" type="button">结束查看</button></div>
     </div>
     <div id="candyView" hidden>
-      <img src="candy.png" alt="">
+      <img data-src="candy.webp" alt="">
     </div>
     <div id="clockView" hidden>
       <div class="clock-big">
-        <img class="face-art" src="clock-big.png" alt="">
+        <img class="face-art" data-src="clock-big.webp" alt="">
       </div>
     </div>
     <div id="calView" hidden>
       <div class="month">
-        <img src="calendar-big.png" alt="十二月">
+        <img data-src="calendar-big.webp" alt="十二月">
         <button class="mark day8" type="button" aria-label="8日"></button>
         <button class="mark day31" type="button" aria-label="31日"></button>
       </div>
     </div>
 
-    <audio id="homeCall" src="call.mp4" preload="auto"></audio>
-    <audio id="walkSong" preload="auto" src="song.mp3"></audio>
+    <audio id="homeCall" src="call.mp4" preload="none"></audio>
+    <audio id="walkSong" preload="none" src="song.mp3"></audio>
     <div id="notes" hidden>
       <div class="note-row">
         <button class="note" data-kind="home"><span class="play" aria-hidden="true"><i></i></span>给家里打电话</button>
@@ -760,7 +760,7 @@
           </div>
         </div>
         <div id="pcShow">
-          <img src="show.jpg" alt="今生是第一次">
+          <img data-src="show.webp" alt="今生是第一次">
           <div class="playbar"><span>今生是第一次</span><span>▶</span></div>
         </div>
       </div>
@@ -839,7 +839,19 @@ const LINE = {
 };
 const NEED = ["plant", "glass", "calendar", "clock", "computer", "papers", "album", "door", "momo", "window", "duck", "candy"];
 const PHOTOS = Array.from({ length: 19 }, (_, i) => "photos/" + i + ".jpg");
+const THUMBS = Array.from({ length: 19 }, (_, i) => "photos/t/" + i + ".jpg");
 const $ = (id) => document.getElementById(id);
+function useSrc(img) {
+  if (!img) return;
+  const pending = img.dataset.src;
+  if (pending && !img.getAttribute("src")) img.src = pending;
+}
+function ensureWindowArt() {
+  const win = $("window");
+  const lv = win.dataset.weather || "0";
+  const kind = win.classList.contains("grown") ? "lush" : "wilt";
+  useSrc(win.querySelector(".s" + lv + "." + kind));
+}
 const seen = new Set();
 const state = {
   paper: false, outside: false, momoIn: false, pose: 0,
@@ -866,6 +878,7 @@ function explore(id) {
   const w = weatherOf(seen.size);
   $("window").dataset.weather = w.lv;
   $("scene").classList.toggle("sunny", w.lv === "8");
+  ensureWindowArt();
   if (allSeen()) bringLetter();
   return w.step > before ? w.line : null;
 }
@@ -980,6 +993,9 @@ function bringLetter() {
   $("momo").dataset.pose = "stand";
   state.pose = 2;
   $("momo").classList.add("has-letter");
+  const song = $("walkSong");
+  song.preload = "auto";
+  song.load();
   const announce = () => {
     bark();
     setTimeout(() => say(LINE.letter), 1400);
@@ -1065,18 +1081,22 @@ function acted(id, line) {
 $("plant").onclick = () => {
   $("plant").classList.add("lush");
   $("window").classList.add("grown");
+  ensureWindowArt();
   acted("plant", LINE.plant);
 };
 $("glass").onclick = () => {
+  useSrc($("glass").querySelector(".full"));
   $("glass").classList.add("filled");
   acted("glass", LINE.water);
 };
 $("calendar").onclick = () => {
+  useSrc($("calView").querySelector("img"));
   $("calView").hidden = false;
   acted("calendar", "");
 };
 $("calView").onclick = (event) => { if (event.target === $("calView")) $("calView").hidden = true; };
 $("clock").onclick = () => {
+  useSrc($("clockView").querySelector("img"));
   $("clockView").hidden = false;
   acted("clock", LINE.clock);
 };
@@ -1095,7 +1115,8 @@ function addPins(root, clickable) {
     el.style.top = LAYOUT[i][1] + "%";
     el.style.transform = "rotate(" + LAYOUT[i][2] + "deg)";
     const img = document.createElement("img");
-    img.src = src; img.alt = "";
+    img.alt = "";
+    img.src = THUMBS[i];
     el.appendChild(img);
     if (clickable) el.onclick = () => showPhoto(i);
     root.appendChild(el);
@@ -1136,6 +1157,7 @@ $("pc").onclick = (event) => {
 $("submit").onclick = () => {
   if (state.pcDone) return;
   state.pcDone = true;
+  useSrc($("pcShow").querySelector("img"));
   $("pc").classList.add("show");
   $("computer").classList.add("playing");
   sayThenWeather(LINE.rest, explore("computer"));
@@ -1149,9 +1171,13 @@ function closeNotes() {
   if (weather) sayThenWeather($("line").textContent, weather);
 }
 $("papersHot").onclick = () => { $("notes").hidden = false; say(LINE.desk); };
-$("drawer").onclick = () => { $("drawerOpen").hidden = !$("drawerOpen").hidden; };
+$("drawer").onclick = () => {
+  useSrc($("drawerOpen").querySelector("img"));
+  $("drawerOpen").hidden = !$("drawerOpen").hidden;
+};
 $("candy").onclick = (event) => {
   event.stopPropagation();
+  useSrc($("candyView").querySelector("img"));
   $("candyView").hidden = false;
   acted("candy", LINE.candy);
 };
@@ -1244,6 +1270,7 @@ $("door").onclick = () => {
   if (!state.letterRead) { say(LINE.doorLetter); openLetter(); return; }
   if (!state.phoneRead) { say(LINE.doorPhone); $("chat").hidden = false; return; }
   state.outside = true;
+  $("outside").style.backgroundImage = 'url("outside.webp")';
   $("pc").hidden = true;
   $("letter").hidden = true;
   $("chat").hidden = true;
@@ -1262,6 +1289,7 @@ addEventListener("resize", fit);
 fit();
 applyCam();
 say(LINE.start);
+setTimeout(() => document.querySelectorAll("#window img[data-src]").forEach(useSrc), 8000);
 </script>
 </body>
 </html>
