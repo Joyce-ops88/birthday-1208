@@ -20,6 +20,13 @@
     font-family: "KaiTi", "STKaiti", "楷体", "Songti SC", serif;
   }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  #boot {
+    position: fixed; inset: 0; z-index: 30; background: var(--wall);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  }
+  #boot p { margin: 0; font-size: 22px; letter-spacing: .18em; }
+  #boot .track { width: 240px; height: 10px; background: #efe6d8; border: 2px solid var(--line); border-radius: 99px; overflow: hidden; }
+  #bootBar { width: 0; height: 100%; background: #8eaa96; }
   #fit {
     width: 1100px; height: 760px; position: absolute; left: 50%; top: 50%;
     transform-origin: center center;
@@ -382,7 +389,7 @@
   #computer { position: absolute; left: 38%; top: 4.5%; width: 36%; height: 24%; }
   #computer .screen {
     display: none; position: absolute; left: 6.8%; top: 9.7%; width: 82%; height: 72%;
-    background: #111;
+    background: #111 url("show.webp") center / 100% 100% no-repeat;
   }
   #papersHot { position: absolute; left: 70%; top: 27%; width: 12%; height: 9%; }
   #drawer { position: absolute; left: 66%; top: 44%; width: 26%; height: 18%; z-index: 3; }
@@ -643,6 +650,7 @@
 </style>
 </head>
 <body>
+  <div id="boot" role="status"><p>载入中</p><div class="track"><div id="bootBar"></div></div></div>
   <div id="fit"><div id="stage"><div id="scene">
     <div id="viewport"><div id="rig"><div id="world">
       <div class="plane ceiling"></div>
@@ -840,6 +848,7 @@ const LINE = {
 const NEED = ["plant", "glass", "calendar", "clock", "computer", "papers", "album", "door", "momo", "window", "duck", "candy"];
 const PHOTOS = Array.from({ length: 19 }, (_, i) => "photos/" + i + ".jpg");
 const THUMBS = Array.from({ length: 19 }, (_, i) => "photos/t/" + i + ".jpg");
+const photoCache = new Map();
 const $ = (id) => document.getElementById(id);
 function useSrc(img) {
   if (!img) return;
@@ -1126,8 +1135,17 @@ addPins($("corkMini"), false);
 addPins($("corkBig"), true);
 function showPhoto(index) {
   photoIndex = (index + PHOTOS.length) % PHOTOS.length;
-  $("albumImg").src = PHOTOS[photoIndex];
+  const src = PHOTOS[photoIndex];
+  const img = $("albumImg");
   $("albumView").hidden = false;
+  if (img.getAttribute("src") === src && img.complete && img.naturalWidth) return;
+  const cached = photoCache.get(src);
+  if (cached && cached.complete && cached.naturalWidth) {
+    img.src = src;
+    return;
+  }
+  img.onload = () => { img.onload = null; };
+  img.src = src;
 }
 $("board").onclick = () => {
   $("boardView").hidden = false;
@@ -1270,6 +1288,7 @@ $("door").onclick = () => {
   if (!state.letterRead) { say(LINE.doorLetter); openLetter(); return; }
   if (!state.phoneRead) { say(LINE.doorPhone); $("chat").hidden = false; return; }
   state.outside = true;
+  $("viewport").hidden = true;
   $("outside").style.backgroundImage = 'url("outside.webp")';
   $("pc").hidden = true;
   $("letter").hidden = true;
@@ -1289,7 +1308,91 @@ addEventListener("resize", fit);
 fit();
 applyCam();
 say(LINE.start);
-setTimeout(() => document.querySelectorAll("#window img[data-src]").forEach(useSrc), 8000);
+
+function assetList() {
+  const urls = new Set(PHOTOS);
+  document.querySelectorAll("img").forEach((img) => {
+    const url = img.getAttribute("src") || img.dataset.src;
+    if (url) urls.add(url);
+  });
+  ["song.mp3", "call.mp4", "outside.webp", "show.webp"].forEach((url) => urls.add(url));
+  return [...urls];
+}
+function bootProgress(files) {
+  let loaded = 0;
+  let total = 0;
+  files.forEach((file) => {
+    const guess = file.total || Math.max(file.loaded, 80000);
+    loaded += Math.min(file.loaded, guess);
+    total += guess;
+  });
+  return total ? Math.min(99, Math.round(loaded / total * 100)) : 0;
+}
+async function loadFile(file) {
+  try {
+    const res = await fetch(file.url);
+    if (!res.ok || !res.body) throw new Error(String(res.status));
+    file.total = Number(res.headers.get("content-length")) || 0;
+    const reader = res.body.getReader();
+    while (true) {
+      const step = await reader.read();
+      if (step.done) break;
+      file.loaded += step.value.length;
+      if (!file.total) file.total = file.loaded;
+    }
+    file.total = file.total || file.loaded || 1;
+    file.loaded = file.total;
+  } catch (err) {
+    if (!/\.(mp3|mp4)$/i.test(file.url)) {
+      await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = img.onerror = () => resolve();
+        img.src = file.url;
+      });
+    }
+    file.total = file.loaded = 1;
+  }
+}
+function decodeFile(file) {
+  if (/\.(mp3|mp4)$/i.test(file.url)) return Promise.resolve();
+  return new Promise((resolve) => {
+    const img = new Image();
+    photoCache.set(file.url, img);
+    img.onload = () => { img.decode().then(resolve, resolve); };
+    img.onerror = () => resolve();
+    img.src = file.url;
+  });
+}
+async function preloadAll() {
+  try {
+    const files = assetList().map((url) => ({ url, loaded: 0, total: 0 }));
+    let shown = 0;
+    const paint = () => {
+      shown = Math.max(shown, bootProgress(files));
+      $("bootBar").style.width = shown + "%";
+    };
+    const queue = files.slice();
+    const workers = Array.from({ length: 4 }, async () => {
+      while (queue.length) {
+        await loadFile(queue.shift());
+        paint();
+      }
+    });
+    await Promise.all(workers);
+    for (let i = 0; i < files.length; i += 3) {
+      await Promise.all(files.slice(i, i + 3).map(decodeFile));
+      paint();
+    }
+    document.querySelectorAll("img[data-src]").forEach(useSrc);
+    const song = $("walkSong");
+    song.preload = "auto";
+    try { song.load(); } catch (err) {}
+  } finally {
+    $("bootBar").style.width = "100%";
+    $("boot").hidden = true;
+  }
+}
+preloadAll();
 </script>
 </body>
 </html>
