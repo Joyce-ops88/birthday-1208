@@ -1002,9 +1002,6 @@ function bringLetter() {
   $("momo").dataset.pose = "stand";
   state.pose = 2;
   $("momo").classList.add("has-letter");
-  const song = $("walkSong");
-  song.preload = "auto";
-  song.load();
   const announce = () => {
     bark();
     setTimeout(() => say(LINE.letter), 1400);
@@ -1325,22 +1322,29 @@ function bootProgress(files) {
   });
   return total ? Math.min(99, Math.round(loaded / total * 100)) : 0;
 }
+function isMedia(url) { return /\.(mp3|mp4)$/i.test(url); }
 async function loadFile(file) {
   try {
     const res = await fetch(file.url);
     if (!res.ok || !res.body) throw new Error(String(res.status));
     file.total = Number(res.headers.get("content-length")) || 0;
     const reader = res.body.getReader();
+    const chunks = isMedia(file.url) ? [] : null;
     while (true) {
       const step = await reader.read();
       if (step.done) break;
       file.loaded += step.value.length;
       if (!file.total) file.total = file.loaded;
+      if (chunks) chunks.push(step.value);
     }
     file.total = file.total || file.loaded || 1;
     file.loaded = file.total;
+    if (chunks) {
+      const type = res.headers.get("content-type") || (file.url.endsWith(".mp4") ? "audio/mp4" : "audio/mpeg");
+      file.blob = new Blob(chunks, { type: type.split(";")[0] });
+    }
   } catch (err) {
-    if (!/\.(mp3|mp4)$/i.test(file.url)) {
+    if (!isMedia(file.url)) {
       await new Promise((resolve) => {
         const img = new Image();
         img.onload = img.onerror = () => resolve();
@@ -1349,6 +1353,31 @@ async function loadFile(file) {
     }
     file.total = file.loaded = 1;
   }
+}
+function mediaReady(el) {
+  return new Promise((resolve) => {
+    if (el.readyState >= 3) { resolve(); return; }
+    const done = () => {
+      el.removeEventListener("canplaythrough", done);
+      el.removeEventListener("error", done);
+      resolve();
+    };
+    el.addEventListener("canplaythrough", done);
+    el.addEventListener("error", done);
+    el.load();
+  });
+}
+function attachMedia(files) {
+  const jobs = [];
+  files.forEach((file) => {
+    if (!file.blob) return;
+    const el = file.url === "song.mp3" ? $("walkSong") : file.url === "call.mp4" ? $("homeCall") : null;
+    if (!el) return;
+    el.preload = "auto";
+    el.src = URL.createObjectURL(file.blob);
+    jobs.push(mediaReady(el));
+  });
+  return Promise.all(jobs);
 }
 function decodeFile(file) {
   if (/\.(mp3|mp4)$/i.test(file.url)) return Promise.resolve();
@@ -1381,9 +1410,7 @@ async function preloadAll() {
       paint();
     }
     document.querySelectorAll("img[data-src]").forEach(useSrc);
-    const song = $("walkSong");
-    song.preload = "auto";
-    try { song.load(); } catch (err) {}
+    await attachMedia(files);
   } finally {
     $("bootBar").style.width = "100%";
     $("boot").hidden = true;
